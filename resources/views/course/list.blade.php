@@ -1,11 +1,6 @@
-@extends('layouts.app')
-
-@section('title', 'Courses')
-
-@section('content')
+<x-layouts.app title="Courses">
     <h2>Courses</h2>
     <p><a class="button" href="{{ route('courses.create') }}">Create Course</a></p>
-
     <table>
         <thead>
             <tr>
@@ -28,13 +23,9 @@
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                     <td class="actions">
-                        <a href="{{ route('courses.show', $course->id) }}">View</a>
-                        <a href="{{ route('courses.edit', $course->id) }}">Edit</a>
-                        <form action="{{ route('courses.destroy', $course->id) }}" method="POST" onsubmit="return confirm('Delete this course?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Delete</button>
-                        </form>
+                        <a href="{{ route('courses.show', $course) }}">View</a>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
             @empty
@@ -44,4 +35,4 @@
             @endforelse
         </tbody>
     </table>
-@endsection
+</x-layouts.app>

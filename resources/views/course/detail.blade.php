@@ -1,8 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Course Details')
-
-@section('content')
+<x-layouts.app title="Course Details">
     <h2>Course Details</h2>
     <dl>
         <dt>ID</dt><dd>{{ $course->id }}</dd>
@@ -15,6 +11,6 @@
         <dt>Created at</dt><dd>{{ $course->created_at }}</dd>
         <dt>Updated at</dt><dd>{{ $course->updated_at }}</dd>
     </dl>
-    <p><a href="{{ route('courses.edit', $course->id) }}">Edit Course</a></p>
+    <p><a href="{{ route('courses.edit', $course) }}">Edit Course</a></p>
     <p><a href="{{ route('courses.index') }}">Back to Courses</a></p>
-@endsection
+</x-layouts.app>
